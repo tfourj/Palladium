@@ -24,7 +24,7 @@ from .ffmpeg_bridge import (
     is_cancel_requested,
     patch_ytdlp_for_swiftffmpeg,
 )
-from .files import cleanup_temp_download_files, detect_downloaded_files
+from .files import detect_downloaded_files
 from .packages import (
     build_missing_package_install_specs,
     build_pip_install_args,
@@ -966,8 +966,6 @@ def run_yt_dlp_flow(
                 if yt_exit_code != 1:
                     if run_output_dir:
                         os.chdir(run_output_dir)
-                    raise_if_cancel_requested(cancel_file_path, "[palladium] cancellation requested before download cleanup")
-                    cleanup_temp_download_files(run_output_dir)
 
                     if is_cancel_requested(cancel_file_path):
                         print("[palladium] cancellation requested before yt-dlp start")
@@ -1048,8 +1046,6 @@ def run_yt_dlp_flow(
                             *plugin_dir_args(),
                             "--cache-dir",
                             cache_dir if cache_dir else os.path.join(downloads_dir if downloads_dir else ".", ".cache"),
-                            "--force-overwrites",
-                            "--no-continue",
                             "-P",
                             run_output_dir if run_output_dir else ".",
                             *output_args,
