@@ -6,9 +6,8 @@
 import Foundation
 
 extension ContentView {
-    func clearDownloadsDirectoryContents() throws -> Int {
-        let downloadsURL = try downloadsDirectoryURL()
-        return try clearDirectoryContents(at: downloadsURL)
+    func clearDownloadsDirectoryContents(keeping keptName: String? = nil) throws -> Int {
+        try DownloadRunFolder.removeItems(in: try downloadsDirectoryURL(), except: keptName)
     }
 
     func refreshStorageSummary() {

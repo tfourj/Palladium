@@ -300,8 +300,12 @@ extension ContentView {
         sharedPostDownloadFolderURL = nil
         playlistProgress = nil
 
+        // Gallery runs keep a fresh folder so earlier image selections are not reported again.
+        let runFolderName = effectiveDownloadPreset == .images
+            ? DownloadRunFolder.namePrefix + UUID().uuidString
+            : DownloadRunFolder.name(for: targetURL)
         do {
-            let removedCount = try clearDownloadsDirectoryContents()
+            let removedCount = try clearDownloadsDirectoryContents(keeping: runFolderName)
             appendConsoleText("[palladium] cleared downloads folder entries: \(removedCount)\n")
         } catch {
             appendConsoleText("[palladium] failed to clear downloads folder: \(error.localizedDescription)\n")
@@ -309,7 +313,7 @@ extension ContentView {
 
         let runOutputURL: URL
         do {
-            runOutputURL = try makeDownloadRunDirectory()
+            runOutputURL = try makeDownloadRunDirectory(named: runFolderName)
             appendConsoleText("[palladium] run output folder: \(runOutputURL.lastPathComponent)\n")
         } catch {
             appendConsoleText("[palladium] failed to create run output folder: \(error.localizedDescription)\n")

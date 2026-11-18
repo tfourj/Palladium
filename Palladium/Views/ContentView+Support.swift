@@ -86,7 +86,7 @@ extension ContentView {
         return FileManager.default.temporaryDirectory.appendingPathComponent(".palladium-cancel-\(UUID().uuidString)")
     }
 
-    func makeDownloadRunDirectory() throws -> URL {
+    func makeDownloadRunDirectory(named folderName: String) throws -> URL {
         let downloadsURL: URL
         if let downloadsPath = ProcessInfo.processInfo.environment["PALLADIUM_DOWNLOADS"], !downloadsPath.isEmpty {
             downloadsURL = URL(fileURLWithPath: downloadsPath, isDirectory: true)
@@ -101,7 +101,7 @@ extension ContentView {
         }
 
         try FileManager.default.createDirectory(at: downloadsURL, withIntermediateDirectories: true)
-        let runDirectory = downloadsURL.appendingPathComponent("run-\(UUID().uuidString)", isDirectory: true)
+        let runDirectory = downloadsURL.appendingPathComponent(folderName, isDirectory: true)
         try FileManager.default.createDirectory(at: runDirectory, withIntermediateDirectories: true)
         return runDirectory
     }
