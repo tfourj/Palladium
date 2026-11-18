@@ -220,6 +220,7 @@ Palladium/
 | `scripts/swift_tests/YTDLPFormatTests.swift` | Resolved format selection, Photos compatibility, and exact download argument tests. |
 | `scripts/swift_tests/IPABackgroundPatcherTests.swift` | .ipa Info.plist patching, already-patched detection, and archive preservation tests. |
 | `scripts/swift_tests/InstalledAppExporterTests.swift` | Installed-bundle .ipa layout, permissions, plist patching, and original bundle ID tests. |
+| `scripts/swift_tests/DownloadRunFolderTests.swift` | Link-based run folder names and Temp cleanup that keeps the current run folder tests. |
 | `scripts/swift_tests/SavedDownloadLocationTests.swift` | Saved-files folder defaults, chosen folder bookmarks, persistence, reset, and unavailable fallback tests. |
 | `scripts/swift_tests/PackageActivityLineTests.swift` | Package install step parsing tests for the update overlay. |
 | `scripts/swift_tests/YTDLPPluginLibraryTests.swift` | Plugin archive and folder detection, file, link, and GitHub repository import, source archive unpacking, and replacement tests. |
