@@ -17,6 +17,11 @@ enum DownloadRunFolder {
         return namePrefix + uuid.uuidString
     }
 
+    /// Folder name for a new run, either reused for the link or fresh so nothing from an earlier run is kept.
+    static func name(for url: String, startsFresh: Bool) -> String {
+        startsFresh ? namePrefix + UUID().uuidString : name(for: url)
+    }
+
     /// Removes every entry in the folder except the one named `keptName`.
     static func removeItems(in directoryURL: URL, except keptName: String?) throws -> Int {
         let fileManager = FileManager.default
