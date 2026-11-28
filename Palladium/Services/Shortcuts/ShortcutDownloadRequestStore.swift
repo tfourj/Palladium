@@ -22,6 +22,11 @@ struct PendingShortcutDownloadRequest: Codable {
     }
 }
 
+extension Notification.Name {
+    /// Posted when a shortcut saved a pending request for the open app to pick up.
+    static let pendingShortcutDownloadRequest = Notification.Name("palladium.pendingShortcutDownloadRequest")
+}
+
 enum ShortcutDownloadRequestStore {
     private static let defaultsKey = "palladium.pendingShortcutDownloadRequest"
     private static let staleLifetime: TimeInterval = 60 * 60

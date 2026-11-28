@@ -760,6 +760,9 @@ struct ContentView: View {
             handleIncomingURL(incomingURL)
             consumePendingShortcutDownloadRequestIfNeeded()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .pendingShortcutDownloadRequest)) { _ in
+            consumePendingShortcutDownloadRequestIfNeeded()
+        }
         .preferredColorScheme(appAppearanceMode.preferredColorScheme)
     }
 }
