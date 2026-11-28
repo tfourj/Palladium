@@ -36,6 +36,22 @@ final class DownloadRunFolderTests: XCTestCase {
         XCTAssertEqual(uuid.uuidString.count, 36)
     }
 
+    func testReusedRunKeepsLinkName() {
+        let link = "https://example.com/video"
+
+        XCTAssertEqual(DownloadRunFolder.name(for: link, startsFresh: false), DownloadRunFolder.name(for: link))
+    }
+
+    func testFreshRunGetsNewNameEachTime() {
+        let link = "https://example.com/video"
+        let first = DownloadRunFolder.name(for: link, startsFresh: true)
+        let second = DownloadRunFolder.name(for: link, startsFresh: true)
+
+        XCTAssertTrue(first.hasPrefix(DownloadRunFolder.namePrefix))
+        XCTAssertNotEqual(first, second)
+        XCTAssertNotEqual(first, DownloadRunFolder.name(for: link))
+    }
+
     func testRemoveItemsKeepsOnlyNamedFolder() throws {
         let kept = rootURL.appendingPathComponent("run-kept", isDirectory: true)
         let other = rootURL.appendingPathComponent("run-other", isDirectory: true)
