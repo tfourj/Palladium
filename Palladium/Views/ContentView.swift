@@ -758,6 +758,9 @@ struct ContentView: View {
             consumePendingShortcutDownloadRequestIfNeeded()
             checkClipboardForAutoPasteLink()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .linkHistoryDidChange)) { _ in
+            linkHistoryEntries = Self.loadLinkHistoryEntries(limit: linkHistoryLimit)
+        }
         .onOpenURL { incomingURL in
             handleIncomingURL(incomingURL)
             consumePendingShortcutDownloadRequestIfNeeded()

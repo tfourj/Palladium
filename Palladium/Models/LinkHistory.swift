@@ -12,6 +12,11 @@ struct LinkHistoryEntry: Codable, Identifiable, Equatable {
     }
 }
 
+extension Notification.Name {
+    /// Posted when link history was saved outside the app UI, so the open app reloads it.
+    static let linkHistoryDidChange = Notification.Name("palladium.linkHistoryDidChange")
+}
+
 /// Builds and orders link history entries, shared by the app UI and downloads that run without it.
 enum LinkHistory {
     /// Puts `entry` first, replacing an older entry for the same link and preset, and keeps at most `limit` entries.
