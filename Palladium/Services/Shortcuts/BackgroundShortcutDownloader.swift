@@ -15,6 +15,8 @@ final class BackgroundShortcutDownloader {
     private static let progressPattern = #/\[download\]\s+(\d+(?:\.\d+)?)%/#
 
     private(set) var isRunning = false
+    /// Set by the app UI while it runs a download or package task, which shares the Python runtime and temp folder.
+    var isAppBusy = false
     private let logWriter = BackgroundShortcutLogWriter()
 
     private init() {}

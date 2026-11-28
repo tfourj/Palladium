@@ -736,9 +736,11 @@ struct ContentView: View {
         }
         .onChange(of: isRunning, initial: true) { _, _ in
             syncIdleTimerDisabled()
+            BackgroundShortcutDownloader.shared.isAppBusy = isRunning || isPackageRunning
         }
         .onChange(of: isPackageRunning, initial: true) { _, _ in
             syncIdleTimerDisabled()
+            BackgroundShortcutDownloader.shared.isAppBusy = isRunning || isPackageRunning
             consumePendingSharedDownloadIfNeeded()
         }
         .onChange(of: appLocale) { _, _ in
@@ -758,9 +760,6 @@ struct ContentView: View {
         }
         .onOpenURL { incomingURL in
             handleIncomingURL(incomingURL)
-            consumePendingShortcutDownloadRequestIfNeeded()
-        }
-        .onReceive(NotificationCenter.default.publisher(for: .pendingShortcutDownloadRequest)) { _ in
             consumePendingShortcutDownloadRequestIfNeeded()
         }
         .preferredColorScheme(appAppearanceMode.preferredColorScheme)

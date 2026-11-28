@@ -1,6 +1,5 @@
 import AppIntents
 import Foundation
-import UIKit
 
 enum ShortcutDownloadPreset: String, Codable, CaseIterable, AppEnum {
     case video
@@ -96,10 +95,7 @@ enum BackgroundDownloadIntentError: Error, CustomLocalizedStringResourceConverti
     }
 }
 
-/// Starts a download without opening Palladium.
-///
-/// When the app already has a scene, the open app runs the download so its UI stays in sync. Otherwise
-/// `BackgroundShortcutDownloader` runs it without UI.
+/// Starts a download without opening Palladium, using `BackgroundShortcutDownloader` even when the app is open.
 struct StartBackgroundDownloadIntent: AppIntent {
     static var title: LocalizedStringResource = "shortcuts.background_download.title"
     static var description = IntentDescription("shortcuts.background_download.description")
@@ -126,10 +122,8 @@ struct StartBackgroundDownloadIntent: AppIntent {
             destination: saveDestination
         )
 
-        if !UIApplication.shared.connectedScenes.isEmpty {
-            ShortcutDownloadRequestStore.savePendingRequest(request)
-            NotificationCenter.default.post(name: .pendingShortcutDownloadRequest, object: nil)
-        } else if !BackgroundShortcutDownloader.shared.start(request) {
+        let downloader = BackgroundShortcutDownloader.shared
+        guard !downloader.isAppBusy, downloader.start(request) else {
             throw BackgroundDownloadIntentError.busy
         }
         return .result(dialog: IntentDialog("shortcuts.background_download.dialog"))
