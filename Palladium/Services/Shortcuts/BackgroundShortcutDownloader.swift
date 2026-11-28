@@ -66,6 +66,10 @@ final class BackgroundShortcutDownloader {
         }
 
         let settings = BackgroundShortcutSettings.load(preset: request.preset.downloadPreset)
+        let historyEnabled = ContentView.loadLinkHistoryEnabled()
+        if historyEnabled, ContentView.loadSaveIncompleteDownloadsToHistory() {
+            addHistoryEntry(url: request.url, presetRawValue: settings.preset, outcome: nil)
+        }
         let mode = ContentView.loadBackgroundDownloadsEnabled() ? ContentView.loadBackgroundDownloadMode() : nil
         log("[shortcut] keep-alive mode setting: \(mode?.rawValue ?? "off")\n")
 
@@ -135,6 +139,9 @@ final class BackgroundShortcutDownloader {
         let succeeded = !downloadedURLs.isEmpty && (outcome.resultKind == "success" || outcome.resultKind == "partial")
         let result: BackgroundShortcutOutcome
         if succeeded {
+            if historyEnabled {
+                addHistoryEntry(url: request.url, presetRawValue: settings.preset, outcome: outcome)
+            }
             result = await save(downloadedURLs, primaryPath: outcome.primaryDownloadedPath, to: request.destination)
         } else {
             log("[shortcut] \(outcome.summaryText)\n")
@@ -182,6 +189,34 @@ final class BackgroundShortcutDownloader {
             return nil
         }
         return line.dropFirst("ERROR:".count).trimmingCharacters(in: .whitespaces)
+    }
+
+    // MARK: History
+
+    /// Adds the link to history like a download from the app, titled from `outcome` when the download finished.
+    private func addHistoryEntry(url: String, presetRawValue: String, outcome: PythonFlowOutcome?) {
+        let trimmedURL = url.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedURL.isEmpty else { return }
+        let title = outcome.flatMap {
+            LinkHistory.title(
+                playlistTitle: $0.playlistProgress?.title,
+                downloadedPaths: $0.downloadedPaths,
+                primaryDownloadedPath: $0.primaryDownloadedPath,
+                outputText: $0.outputText
+            )
+        }
+        let entry = LinkHistoryEntry(
+            id: UUID(),
+            url: trimmedURL,
+            presetRawValue: presetRawValue,
+            title: title,
+            timestamp: Date()
+        )
+        let limit = ContentView.loadLinkHistoryLimit()
+        let entries = LinkHistory.inserting(entry, into: ContentView.loadLinkHistoryEntries(limit: limit), limit: limit)
+        ContentView.saveLinkHistoryEntries(entries)
+        NotificationCenter.default.post(name: .linkHistoryDidChange, object: nil)
+        log("[shortcut] added link history entry title=\(title ?? "none")\n")
     }
 
     // MARK: Saving
