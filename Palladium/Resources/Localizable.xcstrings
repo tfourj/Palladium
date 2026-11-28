@@ -21562,6 +21562,39 @@
         }
       }
     },
+    "shortcuts.background_download.failed" : {
+      "comment" : "Error shown when a background shortcut download fails. The argument is the error from the downloader.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download failed: %@"
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.failed_no_details" : {
+      "comment" : "Error shown when a background shortcut download fails without an error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download failed. See background-shortcut.log in Palladium's Logs folder."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.finished" : {
+      "comment" : "Result shown when a background shortcut download finishes. The argument is the file name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded %@."
+          }
+        }
+      }
+    },
     "shortcuts.background_download.images_unsupported" : {
       "comment" : "Error shown when the background download shortcut action is used with the images preset.",
       "localizations" : {
