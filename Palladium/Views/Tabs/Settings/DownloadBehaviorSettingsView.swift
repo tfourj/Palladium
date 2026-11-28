@@ -8,6 +8,7 @@ struct DownloadBehaviorSettingsView: View {
     @Binding var saveIncompleteDownloadsToHistory: Bool
     @Binding var detailedProgressEnabled: Bool
     @Binding var linkPreviewEnabled: Bool
+    @Binding var overwriteDownloadFolder: Bool
 
     let downloadPresetSettings: [DownloadPresetSetting]
     let isRunning: Bool
@@ -79,6 +80,15 @@ struct DownloadBehaviorSettingsView: View {
                 Text("settings.download_behavior.link_preview.section")
             } footer: {
                 Text("settings.download_behavior.link_preview.help")
+            }
+
+            Section {
+                Toggle("settings.download_behavior.overwrite_folder.toggle", isOn: $overwriteDownloadFolder)
+                    .disabled(isRunning)
+            } header: {
+                Text("settings.download_behavior.overwrite_folder.section")
+            } footer: {
+                Text("settings.download_behavior.overwrite_folder.help")
             }
         }
         .navigationTitle("settings.download_behavior.title")

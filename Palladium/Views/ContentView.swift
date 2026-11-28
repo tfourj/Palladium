@@ -75,6 +75,7 @@ struct ContentView: View {
     static let saveIncompleteDownloadsToHistoryDefaultsKey = "palladium.saveIncompleteDownloadsToHistory"
     static let detailedProgressEnabledDefaultsKey = "palladium.detailedProgressEnabled"
     static let linkPreviewEnabledDefaultsKey = "palladium.linkPreviewEnabled"
+    static let overwriteDownloadFolderDefaultsKey = "palladium.overwriteDownloadFolder"
     static let backgroundDownloadsEnabledDefaultsKey = "palladium.backgroundDownloadsEnabled"
     static let backgroundDownloadModeDefaultsKey = "palladium.backgroundDownloadMode"
     static let subtitleLanguagePatternDefaultsKey = "palladium.subtitleLanguagePattern"
@@ -137,6 +138,7 @@ struct ContentView: View {
     @State var saveIncompleteDownloadsToHistory: Bool
     @State var detailedProgressEnabled: Bool
     @State var linkPreviewEnabled: Bool
+    @State var overwriteDownloadFolder: Bool
     @State var backgroundDownloadsEnabled: Bool
     @State var backgroundDownloadMode: BackgroundDownloadMode
     @State var subtitleLanguagePattern: String
@@ -284,6 +286,7 @@ struct ContentView: View {
         _saveIncompleteDownloadsToHistory = State(initialValue: Self.loadSaveIncompleteDownloadsToHistory())
         _detailedProgressEnabled = State(initialValue: Self.loadDetailedProgressEnabled())
         _linkPreviewEnabled = State(initialValue: Self.loadLinkPreviewEnabled())
+        _overwriteDownloadFolder = State(initialValue: Self.loadOverwriteDownloadFolder())
         _backgroundDownloadsEnabled = State(initialValue: Self.loadBackgroundDownloadsEnabled())
         _backgroundDownloadMode = State(initialValue: Self.loadBackgroundDownloadMode())
         _subtitleLanguagePattern = State(initialValue: Self.loadSubtitleLanguagePattern())
@@ -406,6 +409,7 @@ struct ContentView: View {
                     saveIncompleteDownloadsToHistory: $saveIncompleteDownloadsToHistory,
                     detailedProgressEnabled: $detailedProgressEnabled,
                     linkPreviewEnabled: $linkPreviewEnabled,
+                    overwriteDownloadFolder: $overwriteDownloadFolder,
                     backgroundDownloadsEnabled: $backgroundDownloadsEnabled,
                     backgroundDownloadMode: $backgroundDownloadMode,
                     downloadPresetSettings: $downloadPresetSettings,
@@ -545,6 +549,9 @@ struct ContentView: View {
             persistPreferences()
         }
         .onChange(of: linkPreviewEnabled, initial: false) {
+            persistPreferences()
+        }
+        .onChange(of: overwriteDownloadFolder, initial: false) {
             persistPreferences()
         }
         .onChange(of: linkPreviewInput, initial: true) { oldInput, newInput in

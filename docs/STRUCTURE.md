@@ -55,6 +55,7 @@ Palladium/
 | `Models/BackgroundDownloadProgress.swift` | Combines yt-dlp stream and ffmpeg progress into one fraction for the system background task UI. |
 | `Models/ClipboardLinkDetector.swift` | Finds the first web link in clipboard text for auto paste downloads. |
 | `Models/DownloadServiceDomain.swift` | Canonical source-service domain resolver for saved-download folders. |
+| `Models/DownloadRunFolder.swift` | Link-based temporary run folder names and cleanup that keeps the current run folder. |
 | `Models/WebsiteArgumentRule.swift` | Persisted per-website yt-dlp argument rules and link matching priority. |
 | `Models/DownloadOptions.swift` | Download option model and persisted settings. |
 | `Models/PostProcessingPreferences.swift` | Persisted video conversion settings and download configuration snapshots. |
@@ -219,6 +220,7 @@ Palladium/
 | `scripts/swift_tests/YTDLPFormatTests.swift` | Resolved format selection, Photos compatibility, and exact download argument tests. |
 | `scripts/swift_tests/IPABackgroundPatcherTests.swift` | .ipa Info.plist patching, already-patched detection, and archive preservation tests. |
 | `scripts/swift_tests/InstalledAppExporterTests.swift` | Installed-bundle .ipa layout, permissions, plist patching, and original bundle ID tests. |
+| `scripts/swift_tests/DownloadRunFolderTests.swift` | Link-based run folder names and Temp cleanup that keeps the current run folder tests. |
 | `scripts/swift_tests/SavedDownloadLocationTests.swift` | Saved-files folder defaults, chosen folder bookmarks, persistence, reset, and unavailable fallback tests. |
 | `scripts/swift_tests/PackageActivityLineTests.swift` | Package install step parsing tests for the update overlay. |
 | `scripts/swift_tests/YTDLPPluginLibraryTests.swift` | Plugin archive and folder detection, file, link, and GitHub repository import, source archive unpacking, and replacement tests. |

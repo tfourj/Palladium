@@ -84,6 +84,7 @@ struct SettingsTabView: View {
     @Binding var saveIncompleteDownloadsToHistory: Bool
     @Binding var detailedProgressEnabled: Bool
     @Binding var linkPreviewEnabled: Bool
+    @Binding var overwriteDownloadFolder: Bool
     @Binding var backgroundDownloadsEnabled: Bool
     @Binding var backgroundDownloadMode: BackgroundDownloadMode
     @Binding var downloadPresetSettings: [DownloadPresetSetting]
@@ -295,6 +296,7 @@ struct SettingsTabView: View {
                 saveIncompleteDownloadsToHistory: $saveIncompleteDownloadsToHistory,
                 detailedProgressEnabled: $detailedProgressEnabled,
                 linkPreviewEnabled: $linkPreviewEnabled,
+                overwriteDownloadFolder: $overwriteDownloadFolder,
                 downloadPresetSettings: downloadPresetSettings,
                 isRunning: isRunning
             )
@@ -778,6 +780,15 @@ struct SettingsTabView: View {
                 keywords: [String(localized: "settings.download_behavior.link_preview.section", bundle: .app)]
             ) { title in
                 AnyView(searchToggle(title, isOn: $linkPreviewEnabled, disabled: isRunning))
+            },
+            controlSetting(
+                id: "overwriteDownloadFolder",
+                menu: .downloadBehavior,
+                title: "settings.download_behavior.overwrite_folder.toggle",
+                subtitle: "settings.download_behavior.overwrite_folder.help",
+                keywords: [String(localized: "settings.download_behavior.overwrite_folder.section", bundle: .app)]
+            ) { title in
+                AnyView(searchToggle(title, isOn: $overwriteDownloadFolder, disabled: isRunning))
             },
             controlSetting(
                 id: "backgroundDownloads",

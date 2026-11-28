@@ -15778,6 +15778,39 @@
         }
       }
     },
+    "settings.download_behavior.overwrite_folder.help" : {
+      "comment" : "Footer for the overwrite download folder setting.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts every download in a new temporary folder. When off, downloading the same link again resumes partial files from a stopped download."
+          }
+        }
+      }
+    },
+    "settings.download_behavior.overwrite_folder.section" : {
+      "comment" : "Section header for the overwrite download folder setting.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partial Downloads"
+          }
+        }
+      }
+    },
+    "settings.download_behavior.overwrite_folder.toggle" : {
+      "comment" : "Toggle that starts every download in a new temporary folder instead of resuming partial files.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overwrite on new downloads"
+          }
+        }
+      }
+    },
     "settings.download_behavior.retry_section" : {
       "localizations" : {
         "en" : {

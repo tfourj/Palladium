@@ -51,6 +51,7 @@ extension ContentView {
         defaults.set(autoDownloadOnPaste, forKey: Self.autoDownloadOnPasteDefaultsKey)
         defaults.set(detailedProgressEnabled, forKey: Self.detailedProgressEnabledDefaultsKey)
         defaults.set(linkPreviewEnabled, forKey: Self.linkPreviewEnabledDefaultsKey)
+        defaults.set(overwriteDownloadFolder, forKey: Self.overwriteDownloadFolderDefaultsKey)
         defaults.set(backgroundDownloadsEnabled, forKey: Self.backgroundDownloadsEnabledDefaultsKey)
         defaults.set(backgroundDownloadMode.rawValue, forKey: Self.backgroundDownloadModeDefaultsKey)
         defaults.set(shareSheetDownloadMode.rawValue, forKey: Self.shareSheetDownloadModeDefaultsKey)
@@ -362,6 +363,11 @@ extension ContentView {
     static func loadLinkPreviewEnabled() -> Bool {
         // Off by default because each preview runs an extra yt-dlp extraction.
         UserDefaults.standard.bool(forKey: linkPreviewEnabledDefaultsKey)
+    }
+
+    static func loadOverwriteDownloadFolder() -> Bool {
+        // Off by default so stopping and restarting the same link resumes its partial files.
+        UserDefaults.standard.bool(forKey: overwriteDownloadFolderDefaultsKey)
     }
 
     static func loadSaveIncompleteDownloadsToHistory() -> Bool {
