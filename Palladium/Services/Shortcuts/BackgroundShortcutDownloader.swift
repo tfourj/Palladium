@@ -143,6 +143,9 @@ final class BackgroundShortcutDownloader {
                 addHistoryEntry(url: request.url, presetRawValue: settings.preset, outcome: outcome)
             }
             result = await save(downloadedURLs, primaryPath: outcome.primaryDownloadedPath, to: request.destination)
+            if case .saved = result {
+                removeRunFolderIfNeeded(runOutputURL)
+            }
         } else {
             log("[shortcut] \(outcome.summaryText)\n")
             notifyFailure(url: request.url)
@@ -282,6 +285,23 @@ final class BackgroundShortcutDownloader {
         } catch {
             log("[shortcut] app folder save failed: \(error.localizedDescription)\n")
             return false
+        }
+    }
+
+    /// Removes the temporary copy once the files are saved, unless temporary downloads are kept, like the app does.
+    private func removeRunFolderIfNeeded(_ runOutputURL: URL) {
+        guard TemporaryDownloadRetentionPolicy.shouldRemoveSource(
+            showsTemporaryDownloads: ContentView.loadShowTemporaryDownloads(),
+            resultAllowsCleanup: true
+        ) else {
+            log("[shortcut] kept temporary download folder\n")
+            return
+        }
+        do {
+            try FileManager.default.removeItem(at: runOutputURL)
+            log("[shortcut] removed temporary download folder\n")
+        } catch {
+            log("[shortcut] failed to remove temporary download folder: \(error.localizedDescription)\n")
         }
     }
 
