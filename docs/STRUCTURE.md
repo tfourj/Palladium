@@ -143,6 +143,7 @@ Palladium/
 | `Services/Plugins/YTDLPPluginLibrary.swift` | Lists, validates, imports from files, links, or GitHub repositories, unpacks source archives, and deletes yt-dlp plugins in Documents/Plugins. |
 | `Services/Media/GalleryVideoThumbnailLoader.swift` | Cached remote video previews using metadata thumbnails or generated frames. |
 | `Services/Shortcuts/ShortcutDownloadRequestStore.swift` | Transfers download requests from App Shortcuts into the app. |
+| `Services/Shortcuts/BackgroundShortcutDownloader.swift` | Runs shortcut downloads without the app UI and logs them to Logs/background-shortcut.log. |
 | `Services/Python/PythonFlowRunner.swift` | Runs bundled Python flows from Swift. |
 | `Services/Python/PythonScripts.swift` | Locates and prepares bundled Python scripts. |
 | `Services/Python/yt_dlp_flow.py` | Python flow that invokes yt-dlp for downloads. |
