@@ -301,9 +301,10 @@ extension ContentView {
         playlistProgress = nil
 
         // Gallery runs keep a fresh folder so earlier image selections are not reported again.
-        let runFolderName = effectiveDownloadPreset == .images
-            ? DownloadRunFolder.namePrefix + UUID().uuidString
-            : DownloadRunFolder.name(for: targetURL)
+        let runFolderName = DownloadRunFolder.name(
+            for: targetURL,
+            startsFresh: overwriteDownloadFolder || effectiveDownloadPreset == .images
+        )
         do {
             let removedCount = try clearDownloadsDirectoryContents(keeping: runFolderName)
             appendConsoleText("[palladium] cleared downloads folder entries: \(removedCount)\n")
