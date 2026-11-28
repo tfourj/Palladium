@@ -21551,17 +21551,6 @@
         }
       }
     },
-    "shortcuts.background_download.dialog" : {
-      "comment" : "Dialog shown after the background download shortcut action starts a download.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download started in the background."
-          }
-        }
-      }
-    },
     "shortcuts.background_download.failed" : {
       "comment" : "Error shown when a background shortcut download fails. The argument is the error from the downloader.",
       "localizations" : {

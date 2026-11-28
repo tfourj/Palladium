@@ -3,6 +3,13 @@ import Photos
 import UIKit
 import UserNotifications
 
+/// What a background shortcut download ended with.
+enum BackgroundShortcutOutcome {
+    case saved(fileName: String)
+    /// The reason is the downloader's error line, when it printed one.
+    case failed(reason: String?)
+}
+
 /// Runs a shortcut download without the app UI, for Shortcuts actions that do not open Palladium.
 ///
 /// This is an experiment to learn which background modes iOS grants when Shortcuts launches Palladium in the
@@ -13,31 +20,41 @@ final class BackgroundShortcutDownloader {
     static let shared = BackgroundShortcutDownloader()
 
     private static let progressPattern = #/\[download\]\s+(\d+(?:\.\d+)?)%/#
+    /// How often the log records the app state, so a gap shows when iOS suspended the app.
+    private static let heartbeatInterval: Duration = .seconds(10)
 
     private(set) var isRunning = false
     /// Set by the app UI while it runs a download or package task, which shares the Python runtime and temp folder.
     var isAppBusy = false
     private let logWriter = BackgroundShortcutLogWriter()
+    private var cancelMarker: URL?
+    private var onProgress: (Double) -> Void = { _ in }
 
     private init() {}
 
-    /// Starts a download and returns at once. Returns false when another background download is running.
-    func start(_ request: PendingShortcutDownloadRequest) -> Bool {
-        guard !isRunning else { return false }
-        isRunning = true
-        Task {
-            await run(request)
-            isRunning = false
-        }
-        return true
+    /// Whether a download can start now.
+    var canStart: Bool {
+        !isRunning && !isAppBusy
     }
 
-    private func run(_ request: PendingShortcutDownloadRequest) async {
+    /// Runs a download and saves the result, reporting the download fraction to `onProgress`.
+    func run(
+        _ request: PendingShortcutDownloadRequest,
+        onProgress: @escaping (Double) -> Void
+    ) async -> BackgroundShortcutOutcome {
+        isRunning = true
+        self.onProgress = onProgress
         let startedAt = ContinuousClock.now
         logWriter.startSession()
         log("[shortcut] background download requested preset=\(request.preset.rawValue) "
             + "destination=\(request.destination.rawValue)\n")
         logAppState(label: "start")
+        let heartbeat = startHeartbeat()
+        defer {
+            heartbeat.cancel()
+            self.onProgress = { _ in }
+            isRunning = false
+        }
 
         let runOutputURL: URL
         do {
@@ -45,7 +62,7 @@ final class BackgroundShortcutDownloader {
         } catch {
             log("[shortcut] failed to create run output folder: \(error.localizedDescription)\n")
             notifyFailure(url: request.url)
-            return
+            return .failed(reason: error.localizedDescription)
         }
 
         let settings = BackgroundShortcutSettings.load(preset: request.preset.downloadPreset)
@@ -57,6 +74,7 @@ final class BackgroundShortcutDownloader {
         let writeFD = logPipe.fileHandleForWriting.fileDescriptor
         let cancelMarker = runOutputURL.deletingLastPathComponent()
             .appendingPathComponent(".palladium-cancel-\(UUID().uuidString)")
+        self.cancelMarker = cancelMarker
         setenv("PALLADIUM_CANCEL_FILE", cancelMarker.path, 1)
         FFmpegBridgeControl.setLiveLogFD(writeFD)
         readHandle.readabilityHandler = { [weak self] handle in
@@ -73,9 +91,7 @@ final class BackgroundShortcutDownloader {
             log: { [weak self] in self?.log($0) },
             onStop: { [weak self] in
                 self?.log("[shortcut] stop requested from system progress UI\n")
-                try? "cancel".write(to: cancelMarker, atomically: true, encoding: .utf8)
-                FFmpegBridgeControl.requestCancellation()
-                PythonFlowRunner.interruptActiveFlow()
+                self?.cancel()
             }
         )
         logKeepAliveState(label: "after begin")
@@ -104,6 +120,7 @@ final class BackgroundShortcutDownloader {
         FFmpegBridgeControl.setLiveLogFD(nil)
         unsetenv("PALLADIUM_CANCEL_FILE")
         try? FileManager.default.removeItem(at: cancelMarker)
+        self.cancelMarker = nil
         readHandle.readabilityHandler = nil
         try? logPipe.fileHandleForWriting.close()
         try? readHandle.close()
@@ -116,15 +133,29 @@ final class BackgroundShortcutDownloader {
 
         let downloadedURLs = outcome.downloadedPaths.map { URL(fileURLWithPath: $0) }
         let succeeded = !downloadedURLs.isEmpty && (outcome.resultKind == "success" || outcome.resultKind == "partial")
+        let result: BackgroundShortcutOutcome
         if succeeded {
-            await save(downloadedURLs, primaryPath: outcome.primaryDownloadedPath, to: request.destination)
+            result = await save(downloadedURLs, primaryPath: outcome.primaryDownloadedPath, to: request.destination)
         } else {
             log("[shortcut] \(outcome.summaryText)\n")
             notifyFailure(url: request.url)
+            result = .failed(reason: Self.errorLine(in: outcome.outputText))
         }
 
         BackgroundDownloadTask.shared.end(success: succeeded, nextDownloadExpected: false)
         log("[shortcut] background download done\n")
+        return result
+    }
+
+    /// Stops the running download, for example when the shortcut is stopped.
+    func cancel() {
+        guard isRunning else { return }
+        log("[shortcut] cancel requested\n")
+        if let cancelMarker {
+            try? "cancel".write(to: cancelMarker, atomically: true, encoding: .utf8)
+        }
+        FFmpegBridgeControl.requestCancellation()
+        PythonFlowRunner.interruptActiveFlow()
     }
 
     private func handleLiveLog(_ text: String) {
@@ -132,24 +163,48 @@ final class BackgroundShortcutDownloader {
         guard let match = text.matches(of: Self.progressPattern).last,
               let percent = Double(match.output.1) else { return }
         BackgroundDownloadTask.shared.update(fraction: percent / 100, subtitle: nil)
+        onProgress(percent / 100)
+    }
+
+    private func startHeartbeat() -> Task<Void, Never> {
+        Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Self.heartbeatInterval)
+                guard !Task.isCancelled else { return }
+                self?.logAppState(label: "heartbeat")
+            }
+        }
+    }
+
+    /// The last yt-dlp error line, without its prefix.
+    private static func errorLine(in output: String) -> String? {
+        guard let line = output.split(whereSeparator: \.isNewline).last(where: { $0.hasPrefix("ERROR:") }) else {
+            return nil
+        }
+        return line.dropFirst("ERROR:".count).trimmingCharacters(in: .whitespaces)
     }
 
     // MARK: Saving
 
-    private func save(_ urls: [URL], primaryPath: String?, to destination: ShortcutSaveDestination) async {
+    private func save(
+        _ urls: [URL],
+        primaryPath: String?,
+        to destination: ShortcutSaveDestination
+    ) async -> BackgroundShortcutOutcome {
         let primaryURL = primaryPath.map { URL(fileURLWithPath: $0) } ?? urls[0]
         if destination == .photos {
             if await saveToPhotos(urls) {
                 notifySuccess(fileURL: primaryURL)
-                return
+                return .saved(fileName: primaryURL.lastPathComponent)
             }
             log("[shortcut] saving to Photos failed; saving to the app folder instead\n")
         }
         if saveToApplicationFolder(urls) {
             notifySuccess(fileURL: primaryURL)
-        } else {
-            notifyFailure(url: primaryURL.lastPathComponent)
+            return .saved(fileName: primaryURL.lastPathComponent)
         }
+        notifyFailure(url: primaryURL.lastPathComponent)
+        return .failed(reason: nil)
     }
 
     /// Saves files Photos accepts as is. Photos access cannot be requested without UI, so it must be granted.
