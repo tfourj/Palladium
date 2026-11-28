@@ -636,7 +636,7 @@ extension ContentView {
             Self.logger.info("yt-dlp flow finished with status: \(finalResultKind, privacy: .public)")
 
             if (finalResultKind == "success" || finalResultKind == "partial"), !outcome.downloadedPaths.isEmpty {
-                let resultTitle = extractHistoryTitle(
+                let resultTitle = LinkHistory.title(
                     playlistTitle: outcome.playlistProgress?.title,
                     downloadedPaths: outcome.downloadedPaths,
                     primaryDownloadedPath: outcome.primaryDownloadedPath,

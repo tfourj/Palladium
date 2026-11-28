@@ -60,7 +60,7 @@ Palladium/
 | `Models/PostProcessingPreferences.swift` | Persisted video conversion settings and download configuration snapshots. |
 | `Models/DownloadQueue.swift` | Sequential download queue models, batch quality selection, state transitions, and persistence. |
 | `Models/ImportedCookieFile.swift` | Imported cookie-file model. |
-| `Models/LinkHistory.swift` | Previously used link model and history storage data. |
+| `Models/LinkHistory.swift` | Previously used link model, plus entry ordering and title parsing shared with background downloads. |
 | `Models/LinkPreview.swift` | Link preview details, fetch request identity and cache entries, and link, typing, and history checks. |
 | `Models/PackageSourceMode.swift` | Package-source selection model. |
 | `Models/PackageIndexMirror.swift` | Persisted pip repository choice, preset mirror URLs, and custom URL validation. |

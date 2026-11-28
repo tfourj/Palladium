@@ -32,7 +32,7 @@ extension ContentView {
     ) {
         let trimmedURL = url.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedURL.isEmpty else { return }
-        let title = extractHistoryTitle(
+        let title = LinkHistory.title(
             playlistTitle: playlistTitle,
             downloadedPaths: downloadedPaths,
             primaryDownloadedPath: primaryDownloadedPath,
@@ -46,78 +46,26 @@ extension ContentView {
             timestamp: Date()
         )
 
-        linkHistoryEntries.removeAll { $0.url == entry.url && $0.presetRawValue == entry.presetRawValue }
-        linkHistoryEntries.insert(entry, at: 0)
-        trimLinkHistoryEntriesIfNeeded()
+        linkHistoryEntries = LinkHistory.inserting(entry, into: linkHistoryEntries, limit: clampedLinkHistoryLimit)
         persistLinkHistoryEntries()
     }
 
-    func trimLinkHistoryEntriesIfNeeded() {
-        let maxEntries = max(0, min(linkHistoryLimit, Self.maxLinkHistoryLimit))
-        if linkHistoryEntries.count > maxEntries {
-            linkHistoryEntries = Array(linkHistoryEntries.prefix(maxEntries))
-        }
+    var clampedLinkHistoryLimit: Int {
+        max(0, min(linkHistoryLimit, Self.maxLinkHistoryLimit))
     }
 
-    func extractHistoryTitle(
-        playlistTitle: String? = nil,
-        downloadedPaths: [String],
-        primaryDownloadedPath: String?,
-        outputText: String
-    ) -> String? {
-        if let playlistTitle = playlistTitle?.trimmingCharacters(in: .whitespacesAndNewlines),
-           !playlistTitle.isEmpty {
-            return playlistTitle
+    func trimLinkHistoryEntriesIfNeeded() {
+        if linkHistoryEntries.count > clampedLinkHistoryLimit {
+            linkHistoryEntries = Array(linkHistoryEntries.prefix(clampedLinkHistoryLimit))
         }
-
-        if let playlistTitle = outputText.components(separatedBy: .newlines)
-            .compactMap({ line -> String? in
-                let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
-                if trimmed.hasPrefix("[download] Downloading playlist: ") {
-                    return trimmed.replacingOccurrences(of: "[download] Downloading playlist: ", with: "")
-                }
-                if trimmed.hasPrefix("[youtube:tab] Downloading playlist ") {
-                    return trimmed.replacingOccurrences(of: "[youtube:tab] Downloading playlist ", with: "")
-                }
-                return nil
-            })
-            .last?
-            .trimmingCharacters(in: .whitespacesAndNewlines),
-           !playlistTitle.isEmpty {
-            return playlistTitle
-        }
-
-        if let destinationMatch = outputText.components(separatedBy: .newlines)
-            .reversed()
-            .first(where: { $0.hasPrefix("[download] Destination: ") }) {
-            let pathText = destinationMatch.replacingOccurrences(of: "[download] Destination: ", with: "")
-            if let parsed = normalizedHistoryTitle(fromPath: pathText) {
-                return parsed
-            }
-        }
-
-        if let primaryDownloadedPath,
-           let title = normalizedHistoryTitle(fromPath: primaryDownloadedPath) {
-            return title
-        }
-
-        return downloadedPaths.lazy.compactMap(normalizedHistoryTitle(fromPath:)).first
     }
 
     func persistLinkHistoryEntries() {
-        let defaults = UserDefaults.standard
-        guard let data = try? JSONEncoder().encode(linkHistoryEntries) else { return }
-        defaults.set(data, forKey: Self.linkHistoryEntriesDefaultsKey)
+        Self.saveLinkHistoryEntries(linkHistoryEntries)
     }
 
-    private func normalizedHistoryTitle(fromPath path: String) -> String? {
-        let fileName = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
-        guard !fileName.isEmpty else { return nil }
-        let cleaned = fileName.replacingOccurrences(
-            of: #"\s\[[^\]]+\]$"#,
-            with: "",
-            options: .regularExpression
-        ).trimmingCharacters(in: .whitespacesAndNewlines)
-        return cleaned.isEmpty ? nil : cleaned
+    static func saveLinkHistoryEntries(_ entries: [LinkHistoryEntry]) {
+        guard let data = try? JSONEncoder().encode(entries) else { return }
+        UserDefaults.standard.set(data, forKey: linkHistoryEntriesDefaultsKey)
     }
 }
