@@ -60,7 +60,7 @@ Palladium/
 | `Models/PostProcessingPreferences.swift` | Persisted video conversion settings and download configuration snapshots. |
 | `Models/DownloadQueue.swift` | Sequential download queue models, batch quality selection, state transitions, and persistence. |
 | `Models/ImportedCookieFile.swift` | Imported cookie-file model. |
-| `Models/LinkHistory.swift` | Previously used link model and history storage data. |
+| `Models/LinkHistory.swift` | Previously used link model, plus entry ordering and title parsing shared with background downloads. |
 | `Models/LinkPreview.swift` | Link preview details, fetch request identity and cache entries, and link, typing, and history checks. |
 | `Models/PackageSourceMode.swift` | Package-source selection model. |
 | `Models/PackageIndexMirror.swift` | Persisted pip repository choice, preset mirror URLs, and custom URL validation. |
@@ -143,6 +143,7 @@ Palladium/
 | `Services/Plugins/YTDLPPluginLibrary.swift` | Lists, validates, imports from files, links, or GitHub repositories, unpacks source archives, and deletes yt-dlp plugins in Documents/Plugins. |
 | `Services/Media/GalleryVideoThumbnailLoader.swift` | Cached remote video previews using metadata thumbnails or generated frames. |
 | `Services/Shortcuts/ShortcutDownloadRequestStore.swift` | Transfers download requests from App Shortcuts into the app. |
+| `Services/Shortcuts/BackgroundShortcutDownloader.swift` | Runs shortcut downloads without the app UI and logs them to Logs/background-shortcut.log. |
 | `Services/Python/PythonFlowRunner.swift` | Runs bundled Python flows from Swift. |
 | `Services/Python/PythonScripts.swift` | Locates and prepares bundled Python scripts. |
 | `Services/Python/yt_dlp_flow.py` | Python flow that invokes yt-dlp for downloads. |
@@ -204,6 +205,7 @@ Palladium/
 | `scripts/python_tests/test_package_index.py` | Package index URL parsing and pip `--index-url` argument tests. |
 | `scripts/python_tests/test_staged_scripts.py` | Checks every Python package module is staged by `PythonScripts.swift`. |
 | `scripts/swift_tests/PostProcessingPreferencesTests.swift` | Video conversion defaults, codec and encoder resolution, and persistence. |
+| `scripts/swift_tests/LinkHistoryTests.swift` | Link history ordering, limit, and title parsing tests. |
 | `scripts/swift_tests/LinkPreviewTests.swift` | Link preview link and typing checks, history matching, duration formatting, and payload decoding. |
 | `scripts/swift_tests/AppLanguageSettingsTests.swift` | Language persistence, regional matching, English fallback, and view invalidation. |
 | `scripts/swift_tests/DeveloperDiagnosticsTests.swift` | Native FFmpeg encode and probe smoke test through the developer diagnostics. |

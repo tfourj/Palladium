@@ -736,9 +736,11 @@ struct ContentView: View {
         }
         .onChange(of: isRunning, initial: true) { _, _ in
             syncIdleTimerDisabled()
+            BackgroundShortcutDownloader.shared.isAppBusy = isRunning || isPackageRunning
         }
         .onChange(of: isPackageRunning, initial: true) { _, _ in
             syncIdleTimerDisabled()
+            BackgroundShortcutDownloader.shared.isAppBusy = isRunning || isPackageRunning
             consumePendingSharedDownloadIfNeeded()
         }
         .onChange(of: appLocale) { _, _ in
@@ -755,6 +757,9 @@ struct ContentView: View {
             syncIdleTimerDisabled()
             consumePendingShortcutDownloadRequestIfNeeded()
             checkClipboardForAutoPasteLink()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .linkHistoryDidChange)) { _ in
+            linkHistoryEntries = Self.loadLinkHistoryEntries(limit: linkHistoryLimit)
         }
         .onOpenURL { incomingURL in
             handleIncomingURL(incomingURL)

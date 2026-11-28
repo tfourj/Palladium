@@ -81,6 +81,85 @@ struct StartDownloadIntent: AppIntent {
     }
 }
 
+enum BackgroundDownloadIntentError: Error, CustomLocalizedStringResourceConvertible {
+    case busy
+    case imagesUnsupported
+    case failed(reason: String?)
+
+    var localizedStringResource: LocalizedStringResource {
+        switch self {
+        case .busy:
+            return "shortcuts.background_download.busy"
+        case .imagesUnsupported:
+            return "shortcuts.background_download.images_unsupported"
+        case .failed(let reason):
+            guard let reason else {
+                return "shortcuts.background_download.failed_no_details"
+            }
+            let format = String(localized: "shortcuts.background_download.failed", bundle: .app)
+            return LocalizedStringResource(stringLiteral: String(format: format, reason))
+        }
+    }
+}
+
+/// Downloads without opening Palladium, using `BackgroundShortcutDownloader` even when the app is open.
+///
+/// The action runs until the file is saved, so Shortcuts shows its progress and the shortcut can use the result.
+struct StartBackgroundDownloadIntent: AppIntent, ProgressReportingIntent {
+    static var title: LocalizedStringResource = "shortcuts.background_download.title"
+    static var description = IntentDescription("shortcuts.background_download.description")
+    static var openAppWhenRun = false
+
+    @Parameter(title: "shortcuts.parameter.url")
+    var url: String
+
+    @Parameter(title: "shortcuts.parameter.download_type")
+    var downloadType: ShortcutDownloadPreset
+
+    @Parameter(title: "shortcuts.parameter.save_destination")
+    var saveDestination: ShortcutSaveDestination
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        // The images preset asks which items to download, which needs the app UI.
+        guard downloadType != .images else {
+            throw BackgroundDownloadIntentError.imagesUnsupported
+        }
+        let request = PendingShortcutDownloadRequest(
+            url: url.trimmingCharacters(in: .whitespacesAndNewlines),
+            preset: downloadType,
+            destination: saveDestination
+        )
+
+        let downloader = BackgroundShortcutDownloader.shared
+        guard downloader.canStart else {
+            throw BackgroundDownloadIntentError.busy
+        }
+
+        let progress = self.progress
+        progress.totalUnitCount = 100
+        let outcome = await withTaskCancellationHandler {
+            await downloader.run(request) { fraction in
+                // Each stream and playlist item restarts at 0%, so the bar only moves forward.
+                progress.completedUnitCount = max(progress.completedUnitCount, Int64(fraction * 100))
+            }
+        } onCancel: {
+            Task { @MainActor in
+                downloader.cancel()
+            }
+        }
+
+        switch outcome {
+        case .saved(let fileName):
+            progress.completedUnitCount = progress.totalUnitCount
+            let format = String(localized: "shortcuts.background_download.finished", bundle: .app)
+            return .result(dialog: IntentDialog(stringLiteral: String(format: format, fileName)))
+        case .failed(let reason):
+            throw BackgroundDownloadIntentError.failed(reason: reason)
+        }
+    }
+}
+
 struct PalladiumShortcutsProvider: AppShortcutsProvider {
     static let appShortcuts: [AppShortcut] = [
         AppShortcut(
@@ -91,6 +170,14 @@ struct PalladiumShortcutsProvider: AppShortcutsProvider {
             ],
             shortTitle: LocalizedStringResource("shortcuts.start_download.title"),
             systemImageName: "arrow.down.circle"
+        ),
+        AppShortcut(
+            intent: StartBackgroundDownloadIntent(),
+            phrases: [
+                "Download in the background with \(.applicationName)"
+            ],
+            shortTitle: LocalizedStringResource("shortcuts.background_download.title"),
+            systemImageName: "arrow.down.circle.dotted"
         )
     ]
 }

@@ -21529,6 +21529,83 @@
         }
       }
     },
+    "shortcuts.background_download.busy" : {
+      "comment" : "Error shown when a background shortcut download starts while another download is running.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium is already downloading. Try again when the current download finishes."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.description" : {
+      "comment" : "Description of the background download shortcut action.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download with the selected preset and save destination without opening Palladium."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.failed" : {
+      "comment" : "Error shown when a background shortcut download fails. The argument is the error from the downloader.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download failed: %@"
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.failed_no_details" : {
+      "comment" : "Error shown when a background shortcut download fails without an error message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download failed. See background-shortcut.log in Palladium's Logs folder."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.finished" : {
+      "comment" : "Result shown when a background shortcut download finishes. The argument is the file name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded %@."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.images_unsupported" : {
+      "comment" : "Error shown when the background download shortcut action is used with the images preset.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image downloads need Palladium open. Use Start Download instead."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.title" : {
+      "comment" : "Title of the shortcut action that downloads without opening Palladium.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Download in Background"
+          }
+        }
+      }
+    },
     "shortcuts.download_type.title" : {
       "localizations" : {
         "en" : {

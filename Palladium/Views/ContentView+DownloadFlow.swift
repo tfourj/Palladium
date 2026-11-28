@@ -269,6 +269,12 @@ extension ContentView {
         guard !isRunning, !isPackageRunning else { return }
         let targetURL = (urlOverride ?? urlText).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !targetURL.isEmpty else { return }
+        // Starting a run clears the temporary downloads folder, which holds the background run's files.
+        guard !BackgroundShortcutDownloader.shared.isRunning else {
+            alertMessage = String(localized: "shortcuts.background_download.busy", bundle: .app)
+            showAlert = true
+            return
+        }
 
         let effectiveDownloadPreset: DownloadPreset
         if let formatOverride {
@@ -630,7 +636,7 @@ extension ContentView {
             Self.logger.info("yt-dlp flow finished with status: \(finalResultKind, privacy: .public)")
 
             if (finalResultKind == "success" || finalResultKind == "partial"), !outcome.downloadedPaths.isEmpty {
-                let resultTitle = extractHistoryTitle(
+                let resultTitle = LinkHistory.title(
                     playlistTitle: outcome.playlistProgress?.title,
                     downloadedPaths: outcome.downloadedPaths,
                     primaryDownloadedPath: outcome.primaryDownloadedPath,
