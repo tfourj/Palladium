@@ -21529,6 +21529,61 @@
         }
       }
     },
+    "shortcuts.background_download.busy" : {
+      "comment" : "Error shown when a background shortcut download starts while another download is running.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium is already downloading. Try again when the current download finishes."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.description" : {
+      "comment" : "Description of the background download shortcut action.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download with the selected preset and save destination without opening Palladium."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.dialog" : {
+      "comment" : "Dialog shown after the background download shortcut action starts a download.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download started in the background."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.images_unsupported" : {
+      "comment" : "Error shown when the background download shortcut action is used with the images preset.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image downloads need Palladium open. Use Start Download instead."
+          }
+        }
+      }
+    },
+    "shortcuts.background_download.title" : {
+      "comment" : "Title of the shortcut action that downloads without opening Palladium.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Download in Background"
+          }
+        }
+      }
+    },
     "shortcuts.download_type.title" : {
       "localizations" : {
         "en" : {
