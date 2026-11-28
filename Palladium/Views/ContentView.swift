@@ -409,6 +409,7 @@ struct ContentView: View {
                     saveIncompleteDownloadsToHistory: $saveIncompleteDownloadsToHistory,
                     detailedProgressEnabled: $detailedProgressEnabled,
                     linkPreviewEnabled: $linkPreviewEnabled,
+                    overwriteDownloadFolder: $overwriteDownloadFolder,
                     backgroundDownloadsEnabled: $backgroundDownloadsEnabled,
                     backgroundDownloadMode: $backgroundDownloadMode,
                     downloadPresetSettings: $downloadPresetSettings,
