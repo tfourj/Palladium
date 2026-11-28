@@ -205,6 +205,7 @@ Palladium/
 | `scripts/python_tests/test_package_index.py` | Package index URL parsing and pip `--index-url` argument tests. |
 | `scripts/python_tests/test_staged_scripts.py` | Checks every Python package module is staged by `PythonScripts.swift`. |
 | `scripts/swift_tests/PostProcessingPreferencesTests.swift` | Video conversion defaults, codec and encoder resolution, and persistence. |
+| `scripts/swift_tests/LinkHistoryTests.swift` | Link history ordering, limit, and title parsing tests. |
 | `scripts/swift_tests/LinkPreviewTests.swift` | Link preview link and typing checks, history matching, duration formatting, and payload decoding. |
 | `scripts/swift_tests/AppLanguageSettingsTests.swift` | Language persistence, regional matching, English fallback, and view invalidation. |
 | `scripts/swift_tests/DeveloperDiagnosticsTests.swift` | Native FFmpeg encode and probe smoke test through the developer diagnostics. |
