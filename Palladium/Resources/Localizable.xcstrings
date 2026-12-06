@@ -1808,7 +1808,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Documents/Cookie"
+            "value" : "Documents/Cookies"
           }
         },
         "ko" : {
@@ -4585,7 +4585,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "字幕模式"
+            "value" : "字幕模式，例如 en.*、es.*、zh-Hans"
           }
         }
       }
@@ -5462,7 +5462,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プレイリスト・1 アイテム"
+            "value" : "プレイリスト · 1 アイテム"
           }
         },
         "ko" : {
@@ -5811,7 +5811,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「最高画質を選択」を適用：保留中のすべてのダウンロードに同じ設定を一括適用し、最高画質が存在しないリンクについては改めて確認します。"
+            "value" : "「最高画質を選択」は、保留中のすべてのダウンロードに同じ設定を適用し、その画質がないリンクについては改めて確認します。「リンクごとに選択」は、各リンクのダウンロード前にその都度確認します。"
           }
         },
         "ko" : {
@@ -10109,7 +10109,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alibaba Cloud Mirror （中国）"
+            "value" : "Alibaba Cloud ミラー（中国）"
           }
         },
         "ko" : {
@@ -10211,7 +10211,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有効な http または https URL を入力してください。PyPI はそれまで使用されています。"
+            "value" : "有効な http または https URL を入力してください。それまでは PyPI が使用されます。"
           }
         },
         "ko" : {
@@ -15786,6 +15786,30 @@
             "state" : "translated",
             "value" : "Starts every download in a new temporary folder. When off, downloading the same link again resumes partial files from a stopped download."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza cada descarga en una nueva carpeta temporal. Cuando está desactivada, al descargar el mismo enlace se reanudará los archivos parciales de una descarga parada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのダウンロードを新しい一時フォルダで開始します。オフの場合、同じリンクを再度ダウンロードすると、ダウンロードが停止してから部分的なファイルを再開します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 다운로드를 새 임시 폴더에서 시작합니다. 이 옵션을 끄면 동일한 링크를 다시 다운로드할 때 중단된 파일부터 이어받습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次下载都在新的临时文件夹中开始。关闭后，再次下载同一链接时将继续之前停止的下载中未完成的文件。"
+          }
         }
       }
     },
@@ -15797,6 +15821,30 @@
             "state" : "translated",
             "value" : "Partial Downloads"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargas parciales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分ダウンロード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미완료 다운로드"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完成的下载"
+          }
         }
       }
     },
@@ -15807,6 +15855,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Overwrite on new downloads"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobreescribir en descargas nuevas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいダウンロード時に上書き"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 다운로드 시 덮어쓰기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新下载时覆盖"
           }
         }
       }
@@ -19133,7 +19205,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フォルダを選択"
+            "value" : "フォルダを選択…"
           }
         },
         "ko" : {
@@ -19238,7 +19310,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置"
+            "value" : "場所"
           }
         },
         "ko" : {
@@ -19308,7 +19380,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ に現在アクセスできないため、ファイルは Documents/Saved に保存されます。"
+            "value" : "%@ に現在アクセスできないため、再び利用可能になるまでファイルは Documents/Saved に保存されます。"
           }
         },
         "ko" : {
@@ -21570,6 +21642,30 @@
             "state" : "translated",
             "value" : "Palladium is already downloading. Try again when the current download finishes."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium ya está descargando algo más. Inténtalo de nuevo cuando termine la descarga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladiumは既にダウンロードされています。現在のダウンロードが終了したら、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium이 이미 다운로드 중입니다. 현재 다운로드가 완료된 후 다시 시도하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium 已在下载中。请在当前下载完成后重试。"
+          }
         }
       }
     },
@@ -21580,6 +21676,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download with the selected preset and save destination without opening Palladium."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarga con la configuración seleccionada y guardalo sin abrir Palladium."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したプリセットでダウンロードし、Palladiumを開かずに保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palladium을 열지 않고 선택한 프리셋과 저장 위치로 다운로드합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无需打开 Palladium，使用选定的预设和保存位置进行下载。"
           }
         }
       }
@@ -21592,6 +21712,30 @@
             "state" : "translated",
             "value" : "Download failed: %@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error al descargar: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードに失敗しました: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 실패: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载失败：%@"
+          }
         }
       }
     },
@@ -21602,6 +21746,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download failed. See background-shortcut.log in Palladium's Logs folder."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descarga ha fallado. Vea background-shortcut.log en la carpeta de registros de Palladium."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードに失敗しました。PalladiumのLogsフォルダのbackground-shortcut.logを参照してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드에 실패했습니다. Palladium의 Logs 폴더에서 background-shortcut.log를 확인하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载失败。请查看 Palladium 的 Logs 文件夹中的 background-shortcut.log。"
           }
         }
       }
@@ -21614,6 +21782,30 @@
             "state" : "translated",
             "value" : "Downloaded %@."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargado %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードが完了しました:%@ "
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 다운로드 완료"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已下载 %@。"
+          }
         }
       }
     },
@@ -21625,6 +21817,30 @@
             "state" : "translated",
             "value" : "Image downloads need Palladium open. Use Start Download instead."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las descargas de imagen necesitan Palladium abierto. Usa Empezar descarga en su lugar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像のダウンロードにはPalladiumが開いている必要があります。代わりにダウンロードを開始してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 다운로드는 Palladium이 열려 있어야 합니다. 대신 '다운로드 시작'을 사용하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载图片需要打开 Palladium。请改用“开始下载”。"
+          }
         }
       }
     },
@@ -21635,6 +21851,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start Download in Background"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar descarga en segundo plano"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックグラウンドでダウンロード開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "백그라운드에서 다운로드 시작"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在后台开始下载"
           }
         }
       }
