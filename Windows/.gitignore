@@ -1,0 +1,8 @@
+/App/
+/bin/
+/obj/
+/runtime/
+/__pycache__/
+/preview.png
+/result.txt
+/ui-test/
