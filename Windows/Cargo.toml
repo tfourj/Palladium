@@ -1,0 +1,11 @@
+[package]
+name="Palladium"
+version="0.1.0"
+edition="2024"
+[dependencies]
+rune={git="https://github.com/anomalyco/rune",rev="fe9b5cfd5409a32d66958d3ecad4645197ae2c75",default-features=false,features=["desktop-shell","headless","embedded-fonts","text-edit","png","icons","devtools","cpu-boot","wgsl-compiler"]}
+rune-gpu={git="https://github.com/anomalyco/rune",rev="fe9b5cfd5409a32d66958d3ecad4645197ae2c75",default-features=false,features=["wgsl-compiler"]}
+rune-fx={path="rune-fx",default-features=false,features=["wgsl-compiler"]}
+[profile.release]
+opt-level=1
+codegen-units=32

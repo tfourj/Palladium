@@ -1,0 +1,29 @@
+[package]
+name = "rune-fx"
+version = "0.0.1"
+edition="2024"
+license="MIT"
+description = "Rune's special-effects layers: glow, pulses, electricity, fire, motion blur, distortion."
+autotests = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["metal-backend", "metal-wgsl-compiler", "wgsl-compiler"]
+# macOS and iOS: interoperate with Rune's native Metal backend.
+metal-backend = ["rune-gpu/metal-backend"]
+# Runtime WGSL shader compiler support on direct native backends. Off (`default-features = false`),
+# lean direct-backend builds emit pre-hashed `"b3:<64-hex>"` sentinels resolved from the precompiled
+# shader archives (`fx_native*.metallib`, `fx_dx12.dxbc`, `fx_vulkan.spv`).
+wgsl-compiler = ["rune-gpu/wgsl-compiler"]
+# macOS and iOS: runtime WGSL->MSL translation on Rune's native Metal backend (preserves
+# `RUNE_DISABLE_METALLIB=1` and MSL < 3.0 fallback). Off (with `metal-backend` on), Apple builds
+# emit pre-hashed `"b3:<64-hex>"` sentinels resolved from `fx_native*.metallib`.
+metal-wgsl-compiler = ["wgsl-compiler", "rune-gpu/metal-wgsl-compiler"]
+
+[dependencies]
+rune-gpu={git="https://github.com/anomalyco/rune",rev="fe9b5cfd5409a32d66958d3ecad4645197ae2c75",default-features=false,features=["wgsl-compiler"]}
+rune-motion={git="https://github.com/anomalyco/rune",rev="fe9b5cfd5409a32d66958d3ecad4645197ae2c75"}
+rune-staging={git="https://github.com/anomalyco/rune",rev="fe9b5cfd5409a32d66958d3ecad4645197ae2c75"}
+bytemuck={version="1.25",features=["min_const_generics"]}
